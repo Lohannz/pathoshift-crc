@@ -10,8 +10,6 @@ classificador mais robusto a perturbações de imagem.
 
 ## Entrega
 
-O código completo está no GitHub: **https://github.com/Lohannz/pathoshift-crc**
-
 O zip de entrega contém:
 
 | Arquivo | Conteúdo |
