@@ -1,0 +1,7 @@
+# Versões usadas para gerar os resultados do relatório (ver execucao.json).
+# Foram testadas em Python 3.14.7 / Windows 10. Em outra máquina, ajuste se necessário.
+numpy==2.5.2
+opencv-python==5.0.0.93
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==12.3.0

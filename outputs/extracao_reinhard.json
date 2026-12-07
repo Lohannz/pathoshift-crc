@@ -1,0 +1,7 @@
+{
+  "preprocessamento": "reinhard",
+  "segundos": {
+    "train": 97.4,
+    "validation": 24.6
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "preprocessamento": "nenhum",
+  "segundos": {
+    "train": 120.4,
+    "validation": 31.1
+  }
+}

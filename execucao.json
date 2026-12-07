@@ -1,0 +1,36 @@
+{
+  "ambiente": {
+    "python": "3.14.7",
+    "sistema": "Windows 10 (10.0.19045)",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz",
+    "nucleos_fisicos": 12,
+    "threads": 24,
+    "ram_gib": 15.9,
+    "gpu": "nenhuma"
+  },
+  "configuracao": {
+    "seed": 42,
+    "features": 263,
+    "classificador": "StandardScaler + LogisticRegression(max_iter=2000)",
+    "preprocessamento_principal": "reinhard",
+    "referencia_reinhard": "500 imagens do treino"
+  },
+  "tempos_segundos": {
+    "treino_nenhum": 2.59,
+    "treino_reinhard": 2.26,
+    "extracao_nenhum_train": 120.4,
+    "extracao_nenhum_validation": 31.1,
+    "extracao_reinhard_train": 97.4,
+    "extracao_reinhard_validation": 24.6,
+    "inferencia_validation": 13.2,
+    "inferencia_robustez": 56.9
+  },
+  "dependencias": {
+    "numpy": "2.5.2",
+    "opencv-python": "5.0.0.93",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pillow": "12.3.0"
+  },
+  "avaliador": "evaluate_pathoshift_crc.mjs (Node.js >= 18)"
+}

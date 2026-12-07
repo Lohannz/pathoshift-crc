@@ -1,0 +1,4 @@
+prep,conjunto,acuracia,f1_macro
+reinhard,cor,0.6049,0.6028
+reinhard,lbp,0.7649,0.7644
+reinhard,corlbp,0.8191,0.8191
