@@ -1,10 +1,33 @@
 # PathoShift-CRC — Classificação de tecido colorretal com normalização de cor
 
-Trabalho final de Processamento de Imagens (UFRRJ). Autor: Lohan Vieira.
-Classifica tiles de
+**Autor:** Lohan Vieira  
+**Disciplina:** Processamento de Imagens — UFRRJ  
+**Data:** 08/12/2026  
+**Repositório:** https://github.com/Lohannz/pathoshift-crc
+
+Trabalho final de Processamento de Imagens (UFRRJ). Classifica tiles de
 histopatologia colorretal em **9 classes** (`ADI, BACK, DEB, LYM, MUC, MUS,
 NORM, STR, TUM`) e investiga se a **normalização de cor de Reinhard** torna o
 classificador mais robusto a perturbações de imagem.
+
+## Entrega
+
+O código completo está no GitHub: **https://github.com/Lohannz/pathoshift-crc**
+
+O zip de entrega contém:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `README.md` | este arquivo |
+| `Relatorio.pdf` | relatório final, 5 páginas |
+| `requirements.txt` | dependências do pipeline |
+| `predictions_validation.csv` | 2.250 predições na validação |
+| `predictions_robustness.csv` | 2.250 predições na robustez |
+
+As predições seguem o contrato `image_id,predicted_label,confidence`, em UTF-8,
+sem índice. Os `image_id` são os dos manifestos correspondentes; na robustez,
+usam o prefixo `robust_`. A `confidence` é a probabilidade da classe predita,
+entre 0 e 1.
 
 ## Dados
 
@@ -17,8 +40,7 @@ O pacote oficial `PathoShift-CRC-images/` (não versionado) contém:
 - `manifests/labels.csv` — rótulos de treino e validação;
 - `evaluate_pathoshift_crc.mjs` — avaliador oficial (Node.js >= 18).
 
-Os caminhos dos manifestos
-são relativos a `PathoShift-CRC-images/`.
+Os caminhos dos manifestos são relativos a `PathoShift-CRC-images/`.
 
 ## Requisitos
 
@@ -88,15 +110,54 @@ python ablation_robustez.py  # ablação cor/LBP na robustez
 
 | Configuração | Validação | Robustez | Queda |
 |---|---:|---:|---:|
-| baseline (sem normalizar) | 0,860 | 0,459 | -0,400 |
-| proposta (Reinhard) | 0,819 | 0,495 | -0,324 |
+| baseline (sem normalizar) | 0,860 | 0,459 | −0,400 |
+| proposta (Reinhard) | 0,819 | 0,495 | −0,324 |
 
-O ganho da proposta aparece em **brilho/contraste** (F1 0,493 -> 0,620), que é
+O ganho da proposta aparece em **brilho/contraste** (F1 0,493 → 0,620), que é
 justamente a perturbação que a normalização de cor combate.
 
-Na ablação da robustez, o LBP isolado perde 0,384 (sem normalizar) e 0,351
+## Robustez por perturbação
+
+| Perturbação | Sem normalizar | Reinhard | Diferença |
+|---|---:|---:|---:|
+| Brilho/contraste | 0,493 | 0,620 | +0,127 |
+| Desfoque gaussiano | 0,512 | 0,553 | +0,041 |
+| Ruído gaussiano | 0,026 | 0,088 | +0,062 |
+| JPEG (q = 35) | 0,609 | 0,602 | −0,007 |
+
+## Ablação na validação limpa
+
+| Features | Sem normalizar | Reinhard | Diferença |
+|---|---:|---:|---:|
+| Cor (7) | 0,708 | 0,603 | −0,105 |
+| LBP (256) | 0,770 | 0,764 | −0,006 |
+| Cor + LBP (263) | 0,860 | 0,819 | −0,041 |
+
+O efeito da normalização está quase todo na cor: −0,105; o LBP quase não muda:
+−0,006. Na robustez, a perda do LBP é 0,384 (sem normalizar) e 0,351
 (Reinhard), contra 0,106 e 0,144 da cor isolada — a textura é o principal
 gargalo.
+
+## Predições
+
+Os arquivos finais estão em `outputs/`:
+
+- `outputs/predictions_validation.csv` — 2.250 linhas, IDs de `validation.csv`;
+- `outputs/predictions_robustness.csv` — 2.250 linhas, IDs de `robustness.csv`
+  (prefixo `robust_`).
+
+Contrato: `image_id,predicted_label,confidence`, UTF-8, sem índice, com
+`confidence` entre 0 e 1. Cada arquivo tem 2.250 IDs únicos.
+
+## Análise de erros
+
+- **BACK vira sorvedouro:** 747 previsões para 250 imagens reais; 502 dos
+  1.114 erros (45%) vão para BACK. O recall é 0,98, mas a precisão é 0,33.
+- **Ruído quebra a textura:** o F1 cai para 0,088 com Reinhard. O LBP compara
+  vizinhos; ruído desfaz os empates das regiões planas, e o código 255 deixa
+  de aparecer.
+- **Piores classes sob perturbação (F1 absoluto):** NORM (0,359), TUM (0,379)
+  e MUS (0,427).
 
 ## Estrutura do repositório
 
@@ -118,7 +179,7 @@ models/lbp.py            LBP 3x3 com autoteste
 models/features.py       263 features (cor + LBP)
 models/preprocess.py     nenhum / padronizar / reinhard
 models/perturbacoes.py   as 4 perturbações do robustness.csv
-outputs/                 artefatos gerados (incluídos na entrega)
+outputs/                 artefatos gerados (métricas, predições, figuras, EDA)
 ```
 
 ## Limitações
@@ -130,6 +191,8 @@ outputs/                 artefatos gerados (incluídos na entrega)
 - O dataset não traz identificação de paciente; não há validação clínica.
 - O ruído gaussiano derruba o LBP porque ele quebra os empates das regiões
   planas (o código 255 do LBP); isso é discutido na análise de erros.
+- Os resultados vêm de uma execução, sem intervalo de confiança nem teste
+  estatístico.
 
 ## Uso de IA generativa
 
