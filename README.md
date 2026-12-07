@@ -1,11 +1,9 @@
 # PathoShift-CRC — Classificação de tecido colorretal com normalização de cor
 
 **Autor:** Lohan Vieira  
-**Disciplina:** Processamento de Imagens — UFRRJ  
-**Data:** 08/12/2026  
-**Repositório:** https://github.com/Lohannz/pathoshift-crc
 
-Trabalho final de Processamento de Imagens (UFRRJ). Classifica tiles de
+
+Trabalho final de Processamento de Imagens. Classifica tiles de
 histopatologia colorretal em **9 classes** (`ADI, BACK, DEB, LYM, MUC, MUS,
 NORM, STR, TUM`) e investiga se a **normalização de cor de Reinhard** torna o
 classificador mais robusto a perturbações de imagem.
